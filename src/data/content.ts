@@ -249,3 +249,72 @@ export const navLinks = [
   { label: "Competenze", href: "#competenze" },
   { label: "Contatti", href: "#contatti" },
 ];
+
+/**
+ * Analytics — numeri oggettivi derivati dai contenuti già presenti sopra.
+ * Nessuna metrica o percentuale viene inventata: i valori sono conteggi diretti
+ * degli array esistenti (projectsMarketing, projectsPersonal, skillGroups) o
+ * cifre già citate nelle descrizioni dei progetti / nelle date di experience
+ * ed education (durata in mesi calcolata come differenza tra le date indicate).
+ */
+export interface AnalyticsStat {
+  value: number;
+  decimals?: number;
+  prefix?: string;
+  suffix?: string;
+  label: string;
+  detail: string;
+}
+
+export const analyticsStats: AnalyticsStat[] = [
+  {
+    value: 8.4,
+    decimals: 1,
+    suffix: "M",
+    label: "Bacino stimato utenti",
+    detail: "Leroy Merlin — customer journey su 3 SKU estivi",
+  },
+  {
+    value: 150,
+    prefix: "€",
+    suffix: "K",
+    label: "Budget media plan",
+    detail: "Disneyland Paris — Google Ads, Meta Ads, TikTok Ads",
+  },
+  {
+    value: projectsMarketing.length + projectsPersonal.length,
+    label: "Progetti realizzati",
+    detail: `${projectsMarketing.length} marketing · ${projectsPersonal.length} personali`,
+  },
+  {
+    value: 29,
+    label: "Mesi di esperienza professionale",
+    detail: "Pressoil Srl — settembre 2023 → febbraio 2026",
+  },
+];
+
+export interface AnalyticsProjectSplit {
+  label: string;
+  count: number;
+}
+
+export const analyticsProjectSplit: AnalyticsProjectSplit[] = [
+  { label: "Marketing", count: projectsMarketing.length },
+  { label: "Personali", count: projectsPersonal.length },
+];
+
+export const analyticsSkillDistribution: AnalyticsProjectSplit[] = skillGroups.map((group) => ({
+  label: group.label,
+  count: group.items.length,
+}));
+
+export interface AnalyticsDuration {
+  label: string;
+  months: number;
+  detail: string;
+}
+
+export const analyticsDurations: AnalyticsDuration[] = [
+  { label: "Esperienza professionale", months: 29, detail: "set 2023 – feb 2026" },
+  { label: "Master Talent Garden", months: 5, detail: "feb 2026 – lug 2026" },
+];

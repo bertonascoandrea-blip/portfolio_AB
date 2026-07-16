@@ -178,3 +178,22 @@ export const passionEmojiHover = {
   rotate: 12,
   scale: 1.2,
 };
+
+/* Analytics — minimal bar chart fill (grows from a left-anchored baseline) */
+export const barFillGrow: Variants = {
+  hidden: { scaleX: 0 },
+  visible: {
+    scaleX: 1,
+    transition: { duration: 0.9, ease: appleEase },
+  },
+};
+
+/* Analytics — donut/radial arc draw-on (each arc is its own <path>, so the
+   reveal always runs 0 → 1; custom = segment index, used to stagger the delay) */
+export const donutArcDraw: Variants = {
+  hidden: { pathLength: 0 },
+  visible: (index: number) => ({
+    pathLength: 1,
+    transition: { duration: 1, ease: appleEase, delay: index * 0.15 },
+  }),
+};
