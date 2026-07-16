@@ -9,10 +9,29 @@ import {
   buttonHover,
   buttonTap,
   buttonTransition,
+  appleEaseStandard,
 } from "@/lib/animations";
 import { getGsap, prefersReducedMotion } from "@/lib/gsap";
-import { hero } from "@/data/content";
+import { hero, analyticsStats } from "@/data/content";
 import Magnetic from "./Magnetic";
+import { useCountUp } from "./analytics/useCountUp";
+
+const heroStatItems = [analyticsStats[0], analyticsStats[1], analyticsStats[3]];
+
+function HeroStat({ value, decimals = 0, prefix = "", suffix = "", label }: (typeof heroStatItems)[number]) {
+  const { ref, display } = useCountUp<HTMLSpanElement>(value, { decimals, duration: 1.4 });
+
+  return (
+    <div className="flex flex-col gap-1">
+      <span ref={ref} className="font-display text-2xl font-semibold text-light sm:text-3xl">
+        {prefix}
+        {display}
+        {suffix}
+      </span>
+      <span className="text-xs text-slate sm:text-sm">{label}</span>
+    </div>
+  );
+}
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -32,20 +51,16 @@ export default function Hero() {
           scrollTrigger: {
             trigger: sectionRef.current,
             start: "top top",
-            end: "+=90%",
+            end: "+=80%",
             scrub: 0.4,
             pin: true,
             pinSpacing: true,
           },
         });
 
-        tl.to(
-          pinContentRef.current,
-          { scale: 0.86, y: -70, filter: "blur(3px)", opacity: 0.45, ease: "none" },
-          0
-        )
-          .to(orbRef.current, { scale: 1.5, opacity: 0.6, ease: "none" }, 0)
-          .to(slashRef.current, { scale: 1.12, opacity: 0.02, ease: "none" }, 0);
+        tl.to(pinContentRef.current, { scale: 0.92, y: -50, opacity: 0.5, ease: "none" }, 0)
+          .to(orbRef.current, { scale: 1.4, opacity: 0.55, ease: "none" }, 0)
+          .to(slashRef.current, { scale: 1.08, opacity: 0.02, ease: "none" }, 0);
 
         return () => {
           tl.kill();
@@ -61,7 +76,7 @@ export default function Hero() {
     <section
       id="top"
       ref={sectionRef}
-      className="relative flex min-h-[100svh] items-center overflow-hidden mesh-gradient pt-24"
+      className="relative flex min-h-[100svh] items-center overflow-hidden mesh-gradient pt-20 pb-16"
     >
       {/* Floating copper orb */}
       <div
@@ -88,7 +103,7 @@ export default function Hero() {
           variants={heroStagger}
           initial="hidden"
           animate="visible"
-          className="mx-auto flex max-w-4xl flex-col gap-6 px-6"
+          className="mx-auto flex max-w-4xl flex-col gap-5 px-6"
         >
           <motion.span
             variants={heroItem}
@@ -115,7 +130,7 @@ export default function Hero() {
             {hero.bio}
           </motion.p>
 
-          <motion.div variants={heroItem} className="mt-2 flex flex-wrap gap-4">
+          <motion.div variants={heroItem} className="mt-2 flex flex-wrap items-center gap-x-8 gap-y-4">
             <Magnetic>
               <motion.a
                 href={hero.ctaPrimary.href}
@@ -127,18 +142,27 @@ export default function Hero() {
                 {hero.ctaPrimary.label}
               </motion.a>
             </Magnetic>
-            <Magnetic>
-              <motion.a
-                href={hero.ctaSecondary.href}
-                download
-                whileHover={buttonHover}
-                whileTap={buttonTap}
-                transition={buttonTransition}
-                className="inline-flex items-center rounded-full border border-copper px-6 py-3 font-display text-sm font-medium text-copper-light"
-              >
-                {hero.ctaSecondary.label}
-              </motion.a>
-            </Magnetic>
+            <motion.a
+              href={hero.ctaSecondary.href}
+              download
+              whileHover={{ x: 2 }}
+              transition={{ duration: 0.2, ease: appleEaseStandard }}
+              className="group inline-flex items-center gap-1 font-display text-sm font-medium text-copper-light"
+            >
+              {hero.ctaSecondary.label}
+              <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">
+                ›
+              </span>
+            </motion.a>
+          </motion.div>
+
+          <motion.div
+            variants={heroItem}
+            className="mt-2 flex flex-wrap gap-x-10 gap-y-3 border-t border-navy-700 pt-5"
+          >
+            {heroStatItems.map((stat) => (
+              <HeroStat key={stat.label} {...stat} />
+            ))}
           </motion.div>
         </motion.div>
       </div>
@@ -147,13 +171,13 @@ export default function Hero() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.6, duration: 0.6 }}
-        className="absolute bottom-10 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3"
+        transition={{ delay: 1, duration: 0.5 }}
+        className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2"
       >
-        <span className="font-display text-xs uppercase tracking-[0.3em] text-slate">
+        <span className="font-display text-[0.65rem] uppercase tracking-[0.3em] text-slate">
           Scroll
         </span>
-        <span className="relative h-10 w-px overflow-hidden bg-navy-600">
+        <span className="relative h-6 w-px overflow-hidden bg-navy-600">
           <span className="animate-pulse-slow absolute inset-0 bg-copper" />
         </span>
       </motion.div>

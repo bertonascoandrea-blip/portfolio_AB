@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { cardReveal, cardHover } from "@/lib/animations";
+import { cardReveal, cardHover, tagHover } from "@/lib/animations";
 import type { Project } from "@/data/content";
 
 export default function ProjectCard({ brand, title, type, description, tags, stack }: Project) {
@@ -50,7 +50,7 @@ export default function ProjectCard({ brand, title, type, description, tags, sta
           {tags.map((tag) => (
             <motion.li
               key={tag}
-              whileHover={{ scale: 1.05 }}
+              whileHover={tagHover}
               className="tag-chip rounded-full px-3 py-1 text-xs"
             >
               {tag}

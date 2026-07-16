@@ -2,13 +2,29 @@
 
 import { motion } from "framer-motion";
 import Section, { SectionHeader } from "./Section";
+import MinimalBarChart from "./analytics/MinimalBarChart";
 import { cardGridStagger, cardReveal, tagHover } from "@/lib/animations";
-import { skillGroups, softSkills } from "@/data/content";
+import { skillGroups, softSkills, analyticsSkillDistribution } from "@/data/content";
 
 export default function Skills() {
   return (
     <Section id="competenze" tone="fog">
-      <SectionHeader label="Competenze" title="Skills & tools" />
+      <div className="mb-14 grid gap-10 sm:mb-20 lg:grid-cols-[1.3fr_1fr] lg:items-start">
+        <SectionHeader noMargin label="Competenze" title="Skills & tools" />
+
+        <motion.div
+          variants={cardReveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.4 }}
+          className="rounded-2xl glass p-6"
+        >
+          <p className="mb-4 font-display text-xs uppercase tracking-[0.15em] text-copper-ink">
+            Competenze per area
+          </p>
+          <MinimalBarChart data={analyticsSkillDistribution.map((d) => ({ label: d.label, value: d.count }))} />
+        </motion.div>
+      </div>
 
       <motion.div
         variants={cardGridStagger}

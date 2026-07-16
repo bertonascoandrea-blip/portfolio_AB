@@ -12,6 +12,8 @@ interface DonutChartProps {
   data: DonutDatum[];
   /** Center caption under the total, e.g. "progetti". */
   unitLabel?: string;
+  /** Drop the outer top margin and the legend list for tight, inline placements. */
+  compact?: boolean;
 }
 
 /** Fixed two-slot palette reused from existing tokens — accent + neutral,
@@ -44,7 +46,7 @@ function arcPath(startFrac: number, endFrac: number) {
  * draws it on scroll; a small gap between slice fractions stands in for the
  * usual surface-color separator between touching marks.
  */
-export default function DonutChart({ data, unitLabel = "progetti" }: DonutChartProps) {
+export default function DonutChart({ data, unitLabel = "progetti", compact = false }: DonutChartProps) {
   const total = data.reduce((sum, d) => sum + d.count, 0);
   const gap = 0.015;
 
@@ -62,8 +64,8 @@ export default function DonutChart({ data, unitLabel = "progetti" }: DonutChartP
   });
 
   return (
-    <div className="mt-6 flex flex-col items-center gap-6">
-      <div className="relative h-40 w-40">
+    <div className={`flex flex-col items-center gap-6 ${compact ? "" : "mt-6"}`}>
+      <div className={`relative ${compact ? "h-24 w-24" : "h-40 w-40"}`}>
         <svg
           viewBox="0 0 120 120"
           className="h-full w-full"
@@ -90,25 +92,29 @@ export default function DonutChart({ data, unitLabel = "progetti" }: DonutChartP
           ))}
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="font-display text-3xl font-bold text-light">{total}</span>
-          <span className="text-xs text-slate">{unitLabel}</span>
+          <span className={`font-display font-bold text-light ${compact ? "text-xl" : "text-3xl"}`}>
+            {total}
+          </span>
+          {!compact && <span className="text-xs text-slate">{unitLabel}</span>}
         </div>
       </div>
 
-      <ul className="flex w-full flex-col gap-2">
-        {segments.map((s, i) => (
-          <li key={s.label} className="flex items-center justify-between gap-3 text-sm">
-            <span className="flex items-center gap-2 text-light">
-              <span
-                aria-hidden="true"
-                className={`h-2.5 w-2.5 shrink-0 rounded-full ${SWATCH_CLASSES[i % SWATCH_CLASSES.length]}`}
-              />
-              {s.label}
-            </span>
-            <span className="font-display tabular-nums text-copper-ink">{s.count}</span>
-          </li>
-        ))}
-      </ul>
+      {!compact && (
+        <ul className="flex w-full flex-col gap-2">
+          {segments.map((s, i) => (
+            <li key={s.label} className="flex items-center justify-between gap-3 text-sm">
+              <span className="flex items-center gap-2 text-light">
+                <span
+                  aria-hidden="true"
+                  className={`h-2.5 w-2.5 shrink-0 rounded-full ${SWATCH_CLASSES[i % SWATCH_CLASSES.length]}`}
+                />
+                {s.label}
+              </span>
+              <span className="font-display tabular-nums text-copper-ink">{s.count}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

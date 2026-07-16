@@ -9,16 +9,18 @@ interface SectionHeaderProps {
   label: string;
   title: string;
   description?: string;
+  /** Set when the header sits inside a custom flex/grid layout that owns its own spacing. */
+  noMargin?: boolean;
 }
 
-export function SectionHeader({ label, title, description }: SectionHeaderProps) {
+export function SectionHeader({ label, title, description, noMargin = false }: SectionHeaderProps) {
   return (
     <motion.div
       variants={sectionHeaderReveal}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.5 }}
-      className="mb-14 flex flex-col gap-4 sm:mb-20"
+      className={`flex flex-col gap-4 ${noMargin ? "" : "mb-14 sm:mb-20"}`}
     >
       <span className="section-label text-sm">/ {label}</span>
       <h2 className="text-section-title font-display font-bold text-light text-balance">

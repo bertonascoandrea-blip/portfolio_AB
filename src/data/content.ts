@@ -247,16 +247,17 @@ export const navLinks = [
   { label: "Esperienza", href: "#esperienza" },
   { label: "Formazione", href: "#formazione" },
   { label: "Competenze", href: "#competenze" },
-  { label: "In numeri", href: "#numeri" },
   { label: "Contatti", href: "#contatti" },
 ];
 
 /**
- * Analytics — numeri oggettivi derivati dai contenuti già presenti sopra.
- * Nessuna metrica o percentuale viene inventata: i valori sono conteggi diretti
- * degli array esistenti (projectsMarketing, projectsPersonal, skillGroups) o
- * cifre già citate nelle descrizioni dei progetti / nelle date di experience
- * ed education (durata in mesi calcolata come differenza tra le date indicate).
+ * Numeri oggettivi derivati dai contenuti già presenti sopra, usati come
+ * piccoli richiami visivi dentro Hero, Progetti Marketing, Competenze e
+ * Formazione (nessuna sezione dedicata). Nessuna metrica o percentuale viene
+ * inventata: i valori sono conteggi diretti degli array esistenti
+ * (projectsMarketing, projectsPersonal, skillGroups) o cifre già citate nelle
+ * descrizioni dei progetti / nelle date di experience ed education (durata
+ * in mesi calcolata come differenza tra le date indicate).
  */
 export interface AnalyticsStat {
   value: number;

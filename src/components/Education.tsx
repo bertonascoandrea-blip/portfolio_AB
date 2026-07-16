@@ -4,9 +4,10 @@ import { useRef } from "react";
 import { motion } from "framer-motion";
 import { useGSAP } from "@gsap/react";
 import Section, { SectionHeader } from "./Section";
-import { timelineDot, bulletContainer, bulletSlideLeft } from "@/lib/animations";
+import MinimalBarChart from "./analytics/MinimalBarChart";
+import { timelineDot, bulletContainer, bulletSlideLeft, cardReveal } from "@/lib/animations";
 import { getGsap, prefersReducedMotion } from "@/lib/gsap";
-import { education } from "@/data/content";
+import { education, analyticsDurations } from "@/data/content";
 
 export default function Education() {
   const timelineRef = useRef<HTMLDivElement>(null);
@@ -101,6 +102,25 @@ export default function Education() {
           </div>
         ))}
       </div>
+
+      <motion.div
+        variants={cardReveal}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.4 }}
+        className="mt-10 rounded-2xl glass p-6 sm:p-8"
+      >
+        <p className="mb-5 font-display text-xs uppercase tracking-[0.15em] text-copper-ink">
+          Durata del percorso
+        </p>
+        <MinimalBarChart
+          data={analyticsDurations.map((d) => ({
+            label: d.label,
+            value: d.months,
+            displayValue: `${d.months} mesi`,
+          }))}
+        />
+      </motion.div>
     </Section>
   );
 }
