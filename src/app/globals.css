@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+/*
+ * Apple-style neutral palette: near-black / off-white / fog-gray surfaces
+ * with a single accent color (copper) used sparingly, per Apple's own
+ * "one accent color" convention. Sections toggle tone via the .tone-light
+ * class, which overrides these custom properties for its whole subtree —
+ * every component keeps using the same navy, slate and light class
+ * names, they just resolve to different values depending on tone.
+ */
+:root {
+  --navy-950: #0a0a0c;
+  --navy-900: #111114;
+  --navy-800: #17171a;
+  --navy-700: #2c2c2e;
+  --navy-600: #3a3a3c;
+  --copper: #c27b4a;
+  --copper-light: #d99b6e;
+  --copper-dark: #a86838;
+  --copper-ink: var(--copper);
+  --slate: #a1a1a6;
+  --light: #f5f5f7;
+  --glass-bg: rgba(23, 23, 26, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.12);
+}
+
+/* Light tone override — used on alternating "clean" sections */
+.tone-light {
+  --navy-950: #ffffff;
+  --navy-900: #f5f5f7;
+  --navy-800: #ffffff;
+  --navy-700: #d2d2d7;
+  --navy-600: #c7c7cc;
+  --copper-ink: var(--copper-dark);
+  --slate: #6e6e73;
+  --light: #1d1d1f;
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(210, 210, 215, 0.9);
+}
+
+@theme inline {
+  --color-navy-950: var(--navy-950);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-navy-700: var(--navy-700);
+  --color-navy-600: var(--navy-600);
+  --color-copper: var(--copper);
+  --color-copper-light: var(--copper-light);
+  --color-copper-dark: var(--copper-dark);
+  --color-copper-ink: var(--copper-ink);
+  --color-slate: var(--slate);
+  --color-light: var(--light);
+
+  --font-display: var(--font-inter);
+  --font-body: var(--font-inter);
+
+  --animate-pulse-slow: pulse-slow 3s ease-in-out infinite;
+  --animate-float: float 8s ease-in-out infinite;
+  --animate-blink: blink 1.4s ease-in-out infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--navy-950);
+  color: var(--light);
+  font-family: var(--font-body), sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display), sans-serif;
+  letter-spacing: -0.025em;
+}
+
+@media (pointer: fine) {
+  body.has-custom-cursor {
+    cursor: none;
+  }
+
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+/* Fluid typography (Apple-scale: bigger, tighter, more negative space) */
+.text-hero {
+  font-size: clamp(3rem, 2rem + 5.5vw, 7.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.text-section-title {
+  font-size: clamp(2.25rem, 1.75rem + 2.25vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+/* Glassmorphism */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid var(--glass-border);
+}
+
+/* Frosted sticky navbar - Apple recipe: transparent over hero,
+   frosted with a hairline border that fades in only after scroll starts */
+.glass-nav {
+  background: rgba(10, 10, 12, 0.72);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-nav--transparent {
+  background: rgba(10, 10, 12, 0);
+  border-bottom-color: rgba(255, 255, 255, 0);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Mesh gradient background for hero */
+.mesh-gradient {
+  background-image:
+    radial-gradient(at 20% 20%, rgba(194, 123, 74, 0.16) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, rgba(36, 58, 94, 0.5) 0px, transparent 50%),
+    radial-gradient(at 90% 80%, rgba(194, 123, 74, 0.1) 0px, transparent 50%),
+    radial-gradient(at 10% 90%, rgba(26, 45, 77, 0.6) 0px, transparent 50%),
+    var(--navy-950);
+}
+
+/* Noise texture overlay */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Signature copper slash */
+.slash {
+  color: var(--copper);
+}
+
+/* Section label e.g. "/ Progetti" */
+.section-label {
+  font-family: var(--font-display), sans-serif;
+  color: var(--copper-ink);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Skill / tag chip */
+.tag-chip {
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--light);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.tag-chip:hover {
+  border-color: var(--copper);
+}
+
+/* Selection */
+::selection {
+  background: var(--copper);
+  color: var(--navy-950);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--navy-900);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--navy-600);
+  border-radius: 999px;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--navy-600) var(--navy-900);
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Keyframes */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-2%, 4%) scale(1.06); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
