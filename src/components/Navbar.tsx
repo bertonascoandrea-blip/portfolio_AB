@@ -22,6 +22,7 @@ const sectionIds = [
   "esperienza",
   "formazione",
   "competenze",
+  "numeri",
   "passioni",
   "contatti",
 ];

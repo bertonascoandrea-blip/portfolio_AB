@@ -247,6 +247,7 @@ export const navLinks = [
   { label: "Esperienza", href: "#esperienza" },
   { label: "Formazione", href: "#formazione" },
   { label: "Competenze", href: "#competenze" },
+  { label: "In numeri", href: "#numeri" },
   { label: "Contatti", href: "#contatti" },
 ];
 
