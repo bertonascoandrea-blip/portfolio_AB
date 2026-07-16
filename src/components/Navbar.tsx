@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   navbarDrop,
   mobileMenu,
@@ -14,15 +14,59 @@ import {
 import { navLinks, contact } from "@/data/content";
 import Magnetic from "./Magnetic";
 
+/** All section ids present on the page, in document order, for scroll-spy. */
+const sectionIds = [
+  "top",
+  "progetti-marketing",
+  "progetti-personali",
+  "esperienza",
+  "formazione",
+  "competenze",
+  "passioni",
+  "contatti",
+];
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeId, setActiveId] = useState("top");
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length === 0) return;
+        // Pick the entry closest to the top of the "active band" so the
+        // indicator only ever tracks a single section at a time.
+        const topMost = visible.reduce((closest, entry) =>
+          entry.boundingClientRect.top < closest.boundingClientRect.top ? entry : closest
+        );
+        setActiveId(topMost.target.id);
+      },
+      {
+        // Treat the section crossing the middle band of the viewport as
+        // "active" — a standard scroll-spy trick.
+        rootMargin: "-45% 0px -50% 0px",
+        threshold: 0,
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   const handleLinkClick = () => setMenuOpen(false);
@@ -45,16 +89,33 @@ export default function Navbar() {
         </a>
 
         <ul className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="font-display text-sm text-slate transition-colors hover:text-light"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = link.href === `#${activeId}`;
+            return (
+              <li key={link.href} className="relative py-1">
+                <a
+                  href={link.href}
+                  aria-current={isActive ? "true" : undefined}
+                  className={`font-display text-sm transition-colors duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+                    isActive ? "text-light" : "text-slate hover:text-light"
+                  }`}
+                >
+                  {link.label}
+                </a>
+                {isActive && (
+                  <motion.span
+                    layoutId="navbar-active-indicator"
+                    className="absolute inset-x-0 -bottom-1 h-px bg-copper"
+                    transition={
+                      shouldReduceMotion
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 380, damping: 32 }
+                    }
+                  />
+                )}
+              </li>
+            );
+          })}
         </ul>
 
         <Magnetic className="hidden md:inline-block">
@@ -102,6 +163,7 @@ export default function Navbar() {
             initial="hidden"
             animate="visible"
             exit="exit"
+            style={{ transformOrigin: "top" }}
             className="md:hidden glass overflow-hidden"
           >
             <motion.ul

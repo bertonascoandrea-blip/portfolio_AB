@@ -49,15 +49,21 @@ export const navbarDrop: Variants = {
   },
 };
 
+/*
+ * GPU-friendly mobile menu reveal. The header is `position: fixed`, so
+ * nothing below it reflows — meaning the menu can be scaled open on the
+ * transform axis instead of animating `height` (a layout property), which
+ * removes a source of jank on lower-end phones.
+ */
 export const mobileMenu: Variants = {
-  hidden: { height: 0, opacity: 0 },
+  hidden: { scaleY: 0, opacity: 0 },
   visible: {
-    height: "auto",
+    scaleY: 1,
     opacity: 1,
     transition: { duration: 0.35, ease: appleEase },
   },
   exit: {
-    height: 0,
+    scaleY: 0,
     opacity: 0,
     transition: { duration: 0.25, ease: [0.4, 0, 1, 1] },
   },
