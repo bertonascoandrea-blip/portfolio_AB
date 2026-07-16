@@ -36,7 +36,7 @@ export default function HorizontalScrollGallery({ children }: HorizontalScrollGa
             trigger: pinRef.current,
             start: "top top",
             end: () => "+=" + distance(),
-            scrub: 0.6,
+            scrub: 0.4,
             pin: true,
             invalidateOnRefresh: true,
           },

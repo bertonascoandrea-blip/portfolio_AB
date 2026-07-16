@@ -33,7 +33,7 @@ export default function Hero() {
             trigger: sectionRef.current,
             start: "top top",
             end: "+=90%",
-            scrub: 0.6,
+            scrub: 0.4,
             pin: true,
             pinSpacing: true,
           },

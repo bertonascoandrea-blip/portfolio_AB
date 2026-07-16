@@ -27,7 +27,7 @@ export default function Education() {
             trigger: timelineRef.current,
             start: "top 75%",
             end: "bottom 65%",
-            scrub: 0.6,
+            scrub: 0.4,
           },
         }
       );

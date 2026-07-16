@@ -64,6 +64,34 @@ html {
   scroll-padding-top: 5rem;
 }
 
+/*
+ * Lenis smooth-scroll integration. Lenis tags <html> with these classes
+ * while active; once it's running it owns scroll physics end-to-end, so
+ * native CSS smooth-scroll must step aside to avoid double-easing on
+ * anchor jumps. Falls back to the native `scroll-behavior: smooth` above
+ * whenever Lenis isn't running (prefers-reduced-motion, or before hydration).
+ */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+html.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+html.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+html.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
 body {
   background: var(--navy-950);
   color: var(--light);

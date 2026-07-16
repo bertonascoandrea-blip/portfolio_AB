@@ -1,4 +1,5 @@
 import CustomCursorLoader from "@/components/CustomCursorLoader";
+import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ProjectsMarketing from "@/components/ProjectsMarketing";
@@ -13,6 +14,7 @@ export default function Home() {
   return (
     <>
       <CustomCursorLoader />
+      <SmoothScroll />
       <Navbar />
       <main>
         <Hero />
