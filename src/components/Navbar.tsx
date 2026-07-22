@@ -2,17 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import {
-  navbarDrop,
-  mobileMenu,
-  mobileMenuStagger,
-  mobileMenuItem,
-  buttonHover,
-  buttonTap,
-  buttonTransition,
-} from "@/lib/animations";
-import { navLinks, contact } from "@/data/content";
-import Magnetic from "./Magnetic";
+import { navbarDrop, mobileMenu, mobileMenuStagger, mobileMenuItem } from "@/lib/animations";
+import { navLinks } from "@/data/content";
 
 /** All section ids present on the page, in document order, for scroll-spy. */
 const sectionIds = [
@@ -118,19 +109,6 @@ export default function Navbar() {
           })}
         </ul>
 
-        <Magnetic className="hidden md:inline-block">
-          <motion.a
-            href={contact.cvHref}
-            download
-            whileHover={buttonHover}
-            whileTap={buttonTap}
-            transition={buttonTransition}
-            className="inline-flex items-center rounded-full border border-copper px-5 py-2 font-display text-sm text-copper-light"
-          >
-            Scarica CV
-          </motion.a>
-        </Magnetic>
-
         <button
           type="button"
           aria-label={menuOpen ? "Chiudi menu" : "Apri menu"}
@@ -184,16 +162,6 @@ export default function Navbar() {
                   </a>
                 </motion.li>
               ))}
-              <motion.li variants={mobileMenuItem} className="pt-2">
-                <a
-                  href={contact.cvHref}
-                  download
-                  onClick={handleLinkClick}
-                  className="inline-flex items-center rounded-full border border-copper px-5 py-2 font-display text-sm text-copper-light"
-                >
-                  Scarica CV
-                </a>
-              </motion.li>
             </motion.ul>
           </motion.div>
         )}

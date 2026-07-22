@@ -3,14 +3,7 @@
 import { useRef } from "react";
 import { motion } from "framer-motion";
 import { useGSAP } from "@gsap/react";
-import {
-  heroStagger,
-  heroItem,
-  buttonHover,
-  buttonTap,
-  buttonTransition,
-  appleEaseStandard,
-} from "@/lib/animations";
+import { heroStagger, heroItem, buttonHover, buttonTap, buttonTransition } from "@/lib/animations";
 import { getGsap, prefersReducedMotion } from "@/lib/gsap";
 import { hero, analyticsStats } from "@/data/content";
 import Magnetic from "./Magnetic";
@@ -142,18 +135,6 @@ export default function Hero() {
                 {hero.ctaPrimary.label}
               </motion.a>
             </Magnetic>
-            <motion.a
-              href={hero.ctaSecondary.href}
-              download
-              whileHover={{ x: 2 }}
-              transition={{ duration: 0.2, ease: appleEaseStandard }}
-              className="group inline-flex items-center gap-1 font-display text-sm font-medium text-copper-light"
-            >
-              {hero.ctaSecondary.label}
-              <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">
-                ›
-              </span>
-            </motion.a>
           </motion.div>
 
           <motion.div

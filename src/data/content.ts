@@ -3,7 +3,6 @@ export const hero = {
   title: "Junior Digital Marketing — Performance Marketing & Data Analysis",
   bio: "Marketer con background nella vendita tecnica, dove ho imparato a leggere le persone prima ancora dei numeri. Il mio approccio unisce la comprensione del marketing alla concretezza dell'esperienza sales, con un focus su processi, AI e automazione.",
   ctaPrimary: { label: "Scopri i progetti", href: "#progetti-marketing" },
-  ctaSecondary: { label: "Scarica il CV", href: "/AndreaBertonasco_CV.pdf" },
 };
 
 export type ProjectTag = string;
@@ -230,11 +229,9 @@ export const contact = {
   email: "bertonascoandrea@gmail.com",
   linkedin: {
     label: "Bertonasco Andrea",
-    href: "https://www.linkedin.com/in/bertonasco-andrea",
+    href: "https://www.linkedin.com/in/andrea-bertonasco",
   },
   city: "Torino",
-  cvHref: "/AndreaBertonasco_CV.pdf",
-  cvLabel: "Scarica il mio CV",
   openTo:
     "Aperto a opportunità in digital marketing, performance marketing e ruoli che combinino dati, strategia e creatività.",
   privacy:
@@ -299,11 +296,6 @@ export interface AnalyticsProjectSplit {
   label: string;
   count: number;
 }
-
-export const analyticsProjectSplit: AnalyticsProjectSplit[] = [
-  { label: "Marketing", count: projectsMarketing.length },
-  { label: "Personali", count: projectsPersonal.length },
-];
 
 export const analyticsSkillDistribution: AnalyticsProjectSplit[] = skillGroups.map((group) => ({
   label: group.label,

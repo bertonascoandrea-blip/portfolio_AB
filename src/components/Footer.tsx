@@ -25,21 +25,11 @@ export default function Footer() {
 
         <div className="flex flex-wrap items-center gap-4">
           <motion.a
-            href={contact.cvHref}
-            download
-            whileHover={buttonHover}
-            whileTap={buttonTap}
-            transition={buttonTransition}
-            className="inline-flex items-center rounded-full bg-copper px-6 py-3 font-display text-sm font-medium text-navy-950"
-          >
-            {contact.cvLabel}
-          </motion.a>
-          <motion.a
             href={`mailto:${contact.email}`}
             whileHover={buttonHover}
             whileTap={buttonTap}
             transition={buttonTransition}
-            className="inline-flex items-center rounded-full border border-copper px-6 py-3 font-display text-sm font-medium text-copper-light"
+            className="inline-flex items-center rounded-full bg-copper px-6 py-3 font-display text-sm font-medium text-navy-950"
           >
             {contact.email}
           </motion.a>
@@ -50,7 +40,7 @@ export default function Footer() {
             whileHover={buttonHover}
             whileTap={buttonTap}
             transition={buttonTransition}
-            className="inline-flex items-center rounded-full border border-navy-600 px-6 py-3 font-display text-sm font-medium text-light"
+            className="inline-flex items-center rounded-full border border-copper px-6 py-3 font-display text-sm font-medium text-copper-light"
           >
             LinkedIn — {contact.linkedin.label}
           </motion.a>
